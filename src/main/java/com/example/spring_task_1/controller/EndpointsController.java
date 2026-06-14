@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 @RestController
 public class EndpointsController {
     @GetMapping()
@@ -25,5 +28,12 @@ public class EndpointsController {
     @GetMapping("/greet/{name}")
     public String getreNameGretings(@PathVariable String name) {
         return "Добро пожаловать," + name;
+    }
+
+    @GetMapping("/time")
+    public String getTime() {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM-dd-yy HH:mm:ss");
+        String text = dtf.format( LocalDateTime.now() );
+        return text;
     }
 }
